@@ -1,0 +1,14 @@
+*.class
+/build/
+/dist/
+/nbbuild/
+/nbdist/
+/nbproject/private/
+.DS_Store
+Thumbs.db
+*.log
+*~
+*.bak
+*.tmp
+*.swp
+/apache-tomcat-*/
