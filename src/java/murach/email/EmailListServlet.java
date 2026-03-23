@@ -44,13 +44,20 @@ public class EmailListServlet extends HttpServlet {
             
             // store data in User Object and save User Object in database
             User user = new User(firstName, lastName, email);
+            int result = (int) UserDB.insert(user);
             
-            UserDB.insert(user);
-            
-            // set User object in request object and set URL
-            request.setAttribute("user", user);
-            
-            url="/thanks.jsp"; // the "thanks" page
+            // si resultado es mayor que 0 e realizó con éxito la operación
+            if (result>0){
+                request.setAttribute("mensaje", "El usuario fue dado de alta en la bd");
+                request.setAttribute("user", user);
+                url = "/thanks.jsp";
+            }else{
+                request.setAttribute("mensaje", "Hubo un problema al querer "
+                        + "guardar la información en la base de datos");
+                
+                request.setAttribute("error", murach.data.Error.descripcion);
+                url = "/error.jsp";
+            }
         }
         
         // forward request and response object to specified URL
